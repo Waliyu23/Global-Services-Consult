@@ -42,7 +42,7 @@ function ServiceSection({ id, eyebrow, heading, description, image, items, rever
         <div className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${reversed ? 'lg:flex-row-reverse' : ''}`}>
           {!reversed && (
             <ScrollReveal direction="left">
-              <img src={image} alt={heading} className="w-full rounded-2xl object-cover aspect-video" />
+              <img src={image} alt={heading} width={800} height={450} className="w-full rounded-2xl object-cover aspect-video" loading="lazy" decoding="async" />
             </ScrollReveal>
           )}
           <ScrollReveal direction={reversed ? 'left' : 'right'}>
@@ -62,7 +62,7 @@ function ServiceSection({ id, eyebrow, heading, description, image, items, rever
           </ScrollReveal>
           {reversed && (
             <ScrollReveal direction="right">
-              <img src={image} alt={heading} className="w-full rounded-2xl object-cover aspect-video" />
+              <img src={image} alt={heading} width={800} height={450} className="w-full rounded-2xl object-cover aspect-video" loading="lazy" decoding="async" />
             </ScrollReveal>
           )}
         </div>
@@ -178,7 +178,7 @@ export default function Services() {
               </div>
             </ScrollReveal>
             <ScrollReveal direction="right">
-              <img src="/assets/services/Logistics.jpg" alt="Logistics Services" className="w-full rounded-2xl object-cover aspect-video" />
+              <img src="/assets/services/Logistics.jpg" alt="Logistics Services" width={800} height={450} className="w-full rounded-2xl object-cover aspect-video" loading="lazy" decoding="async" />
             </ScrollReveal>
           </div>
         </div>

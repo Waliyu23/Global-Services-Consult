@@ -4,7 +4,8 @@ import { motion } from 'framer-motion';
 import {
   GraduationCap, Plane, Briefcase, BookOpen, Truck,
   Calendar, FileEdit, Handshake, Trophy,
-  ChevronDown, ArrowRight, ChevronLeft, ChevronRight
+  ChevronDown, ArrowRight,
+  Facebook, Instagram, Linkedin, Youtube, MessageCircle, Phone, Send
 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -114,6 +115,65 @@ const testimonials = [
   { quote: 'I was struggling with my visa application until I found GSC. They guided me through every step, and my visa was approved within two weeks. Highly recommended!', author: 'Priya Sharma', role: 'Travel & Education Client' },
 ];
 
+const socialMediaItems = [
+  {
+    icon: Facebook,
+    href: 'https://www.facebook.com/share/1CaU744Mmr/?mibextid=wwXIfr',
+    label: 'Facebook',
+    color: 'bg-[#1877F2] text-white',
+    size: 'h-14 w-14',
+    style: { top: '14%', left: '16%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: MessageCircle,
+    href: 'https://chat.whatsapp.com/JfPU73WhsjIAk9tDCq0nPI?mode=gi_t',
+    label: 'WhatsApp',
+    color: 'bg-[#25D366] text-white',
+    size: 'h-16 w-16',
+    style: { top: '16%', left: '80%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Linkedin,
+    href: 'https://www.linkedin.com/company/worldwidestudies-info/',
+    label: 'LinkedIn',
+    color: 'bg-[#0A66C2] text-white',
+    size: 'h-12 w-12',
+    style: { top: '18%', left: '52%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Phone,
+    href: 'tel:+233248144340',
+    label: 'Call',
+    color: 'bg-[#8B5CF6] text-white',
+    size: 'h-12 w-12',
+    style: { top: '52%', left: '18%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Send,
+    href: 'https://t.me/+kozmbtmyNJI5YWI0',
+    label: 'Telegram',
+    color: 'bg-[#0088CC] text-white',
+    size: 'h-12 w-12',
+    style: { top: '52%', left: '82%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Youtube,
+    href: 'https://youtube.com/@worldwidestudies-info?si=9JuhQBQR5B3QypMM',
+    label: 'YouTube',
+    color: 'bg-[#FF0000] text-white',
+    size: 'h-16 w-16',
+    style: { top: '78%', left: '28%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Instagram,
+    href: 'https://www.instagram.com/',
+    label: 'Instagram',
+    color: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
+    size: 'h-14 w-14',
+    style: { top: '82%', left: '70%', transform: 'translate(-50%, -50%)' },
+  },
+];
+
 const faqs = [
   { question: 'What services does Global Services Consult offer?', answer: 'We offer comprehensive services across five categories: Education Services (scholarships, admissions, university selection, SOP/CV help), Travel Services (visa guidance, flight booking, hostel booking), Career Services (job applications, CV revamp, interview prep), Academic Support (research assistance, academic writing, editing), and Logistics (shipping services).' },
   { question: 'How do I get started with GSC?', answer: 'Getting started is easy! Simply book a free consultation through our website or contact us via WhatsApp. Our team will assess your needs and create a personalized plan tailored to your goals.' },
@@ -139,23 +199,10 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const showPreviousService = () => {
-    const nextService = (activeService - 1 + services.length) % services.length;
-    setIsResettingSlide(false);
-    setActiveService(nextService);
-    setSlidePosition(nextService);
-  };
-
   const showNextService = () => {
     setIsResettingSlide(false);
     setActiveService((current) => (current + 1) % services.length);
     setSlidePosition((current) => current + 1);
-  };
-
-  const showService = (index: number) => {
-    setIsResettingSlide(false);
-    setActiveService(index);
-    setSlidePosition(activeService === services.length - 1 && index === 0 ? services.length : index);
   };
 
   const handleHeroSlideEnd = () => {
@@ -216,7 +263,12 @@ export default function Home() {
               <img
                 src={service.image}
                 alt=""
+                width={1600}
+                height={900}
                 className={`h-full w-full object-cover ${isVisibleSlide ? 'hero-image-zoom' : ''}`}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
             );
@@ -294,43 +346,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-20 left-6 right-6 z-[3]">
-          <div className="mx-auto flex max-w-[1140px] flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-3">
-              {services.map((service, index) => (
-                <button
-                  key={service.title}
-                  type="button"
-                  onClick={() => showService(index)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    activeService === index ? 'w-10 bg-gsc-orange' : 'w-2.5 bg-white/55 hover:bg-white'
-                  }`}
-                  aria-label={`Show ${service.title}`}
-                  aria-current={activeService === index ? 'true' : undefined}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={showPreviousService}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/50 text-white transition-all duration-300 hover:border-gsc-orange hover:bg-gsc-orange"
-                aria-label="Previous service"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={showNextService}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/50 text-white transition-all duration-300 hover:border-gsc-orange hover:bg-gsc-orange"
-                aria-label="Next service"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* Scroll indicator */}
         <motion.div
@@ -493,6 +508,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* removed duplicate social section (kept the moved copy before FAQ) */}
+
       {/* FAQ */}
       <section className="w-full py-20 px-6 bg-gsc-light-blue">
         <div className="max-w-[800px] mx-auto">
@@ -505,6 +522,71 @@ export default function Home() {
             {faqs.map((faq, i) => (
               <FAQItem key={i} question={faq.question} answer={faq.answer} delay={i * 0.1} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Social Media Section */}
+      <section className="w-full py-20 px-6 bg-[#f8fafc]">
+        <div className="mx-auto max-w-[1140px]">
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-xs font-montserrat font-semibold uppercase tracking-[2px] text-gsc-orange">Stay Connected</p>
+            <h2 className="mb-4 text-3xl md:text-4xl font-montserrat font-bold uppercase text-gsc-blue leading-tight">
+              Join Our Social Media Community
+            </h2>
+            <p className="mx-auto mb-8 max-w-3xl text-base text-gsc-medium-gray font-inter leading-relaxed">
+              Follow us across your favorite platforms for updates, travel tips, scholarship news, and fast support. Tap any icon to connect instantly.
+            </p>
+          </div>
+
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="flex items-center justify-center">
+              <img
+                src="/social.jpg"
+                alt="Social media community"
+                width={700}
+                height={620}
+                className="h-full w-full max-w-full rounded-[2rem] object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div className="relative min-h-[620px] overflow-visible">
+              <span className="absolute top-[-4%] left-[18%] h-44 w-44 rounded-full bg-[#eef7ff] opacity-70 blur-3xl" />
+              <span className="absolute top-[12%] right-[-6%] h-36 w-36 rounded-full bg-[#fff7e6] opacity-70 blur-3xl" />
+              <span className="absolute bottom-[-6%] left-[10%] h-48 w-48 rounded-full bg-[#e8f7ee] opacity-70 blur-3xl" />
+              <span className="absolute bottom-[10%] right-[22%] h-32 w-32 rounded-full bg-[#fbe7ef] opacity-70 blur-3xl" />
+              <div className="absolute inset-0">
+                {socialMediaItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className={`${item.size} ${item.color} absolute flex items-center justify-center rounded-full shadow-[0_16px_40px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_60px_rgba(15,23,42,0.22)]`}
+                      style={{ ...item.style, position: 'absolute' }}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://linktr.ee/worldwidestudies2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-gsc-orange px-8 py-3 text-sm font-montserrat font-bold uppercase text-white transition-all duration-300 hover:bg-[#E0A520]"
+            >
+              Follow Us
+            </a>
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ interface TeamCardProps {
 export default function TeamCard({ photo, name, title, bio }: TeamCardProps) {
   return (
     <div className="bg-white border border-gsc-border-gray rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <img src={photo} alt={name} className="w-full h-[280px] object-cover object-top" />
+      <img src={photo} alt={name} width={400} height={280} className="w-full h-[280px] object-cover object-top" loading="lazy" decoding="async" />
       <div className="p-6">
         <h4 className="text-base font-montserrat font-bold text-gsc-blue uppercase mb-1">{name}</h4>
         <p className="text-sm font-inter font-semibold text-gsc-orange mb-3">{title}</p>

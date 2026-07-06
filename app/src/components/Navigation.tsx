@@ -65,7 +65,7 @@ export default function Navigation() {
         <div className="max-w-[1140px] mx-auto px-6 h-[70px] flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
-            <img src="/header_logo.png" alt="Global Services Consult" width={444} height={321} className="h-10 md:h-12 w-auto" />
+            <img src="/header_logo.png" alt="Global Services Consult" width={444} height={321} className="h-10 md:h-12 w-auto" decoding="async" fetchPriority="high" />
           </Link>
 
           {/* Desktop Nav */}
@@ -117,18 +117,22 @@ export default function Navigation() {
 
           {/* Desktop CTA Buttons */}
           <div className="hidden lg:flex items-center gap-2">
-            <Link
-              to="/contact"
+            <a
+              href="https://forms.gle/Lt6KMRAVX2oLZH7X8"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-4 py-2 text-xs font-montserrat font-bold uppercase bg-gsc-orange text-white rounded-full hover:bg-[#E0A520] transition-all duration-300"
             >
-              Book Appointment
-            </Link>
-            <Link
-              to="/apply"
+              Scholarship Form
+            </a>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSc2SojxqvggcsrroOwzub2JOlBpNTNz6OzNDtClyjvI3VkfMg/viewform?usp=header"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-4 py-2 text-xs font-montserrat font-bold uppercase bg-gsc-blue text-white rounded-full hover:bg-gsc-orange transition-all duration-300"
             >
-              Apply Now
-            </Link>
+              Job Form
+            </a>
           </div>
 
           {/* Mobile Hamburger */}
@@ -154,7 +158,7 @@ export default function Navigation() {
           >
             <div className="flex items-center justify-between px-6 h-[70px] border-b border-gsc-border-gray">
               <Link to="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
-                <img src="/header_logo.png" alt="Global Services Consult" width={444} height={321} className="h-9 w-auto" />
+                <img src="/header_logo.png" alt="Global Services Consult" width={444} height={321} className="h-9 w-auto" decoding="async" />
               </Link>
               <button onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" className="text-gsc-blue p-2">
                 <X className="w-6 h-6" />
@@ -174,20 +178,24 @@ export default function Navigation() {
                 </Link>
               ))}
               <div className="flex flex-col gap-3 mt-4 w-full max-w-xs">
-                <Link
-                  to="/contact"
+                <a
+                  href="https://forms.gle/Lt6KMRAVX2oLZH7X8"
                   onClick={() => setMobileMenuOpen(false)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full py-3 text-center text-sm font-montserrat font-bold uppercase bg-gsc-orange text-white rounded-full"
                 >
-                  Book Appointment
-                </Link>
-                <Link
-                  to="/apply"
+                  Scholarship Form
+                </a>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSc2SojxqvggcsrroOwzub2JOlBpNTNz6OzNDtClyjvI3VkfMg/viewform?usp=header"
                   onClick={() => setMobileMenuOpen(false)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full py-3 text-center text-sm font-montserrat font-bold uppercase bg-gsc-blue text-white rounded-full"
                 >
-                  Apply Now
-                </Link>
+                  Job Form
+                </a>
               </div>
             </div>
           </motion.div>

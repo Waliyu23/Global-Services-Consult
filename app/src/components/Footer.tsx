@@ -19,11 +19,11 @@ const serviceLinks = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: '#' },
-  { icon: Twitter, href: '#' },
-  { icon: Instagram, href: '#' },
-  { icon: Linkedin, href: '#' },
-  { icon: Youtube, href: '#' },
+  { icon: Facebook, href: 'https://www.facebook.com/share/1CaU744Mmr/?mibextid=wwXIfr' },
+  { icon: Twitter, href: 'https://chat.whatsapp.com/JfPU73WhsjIAk9tDCq0nPI?mode=gi_t' },
+  { icon: Instagram, href: 'https://t.me/+kozmbtmyNJI5YWI0' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/company/worldwidestudies-info/' },
+  { icon: Youtube, href: 'https://youtube.com/@worldwidestudies-info?si=9JuhQBQR5B3QypMM' },
 ];
 
 export default function Footer() {
@@ -34,7 +34,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div>
             <Link to="/" className="flex items-center mb-4">
-              <img src="/footer_logo.png" alt="Global Services Consult" width={448} height={305} className="h-10 md:h-12 w-auto" />
+              <img src="/footer_logo.png" alt="Global Services Consult" width={448} height={305} className="h-10 md:h-12 w-auto" loading="lazy" decoding="async" />
             </Link>
             <p className="text-white/80 font-inter text-sm leading-relaxed mb-6">
               Making Education & Travel Easy for You

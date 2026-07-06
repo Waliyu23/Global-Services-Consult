@@ -123,7 +123,7 @@ export default function Contact() {
         <div className="absolute bottom-6 left-6 bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.15)] max-w-xs z-10">
           <div className="flex items-center mb-3">
             <span className="w-12 h-12 rounded-xl overflow-hidden border border-gsc-border-gray bg-white p-1">
-              <img src="/header_logo.png" alt="Global Services Consult" className="w-full h-full object-contain" />
+              <img src="/header_logo.png" alt="Global Services Consult" className="w-full h-full object-contain" loading="lazy" decoding="async" />
             </span>
           </div>
           <p className="text-sm font-semibold text-gsc-blue font-montserrat mb-1">
