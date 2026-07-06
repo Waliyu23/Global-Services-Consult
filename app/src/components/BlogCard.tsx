@@ -1,0 +1,54 @@
+import { Calendar } from 'lucide-react';
+
+interface BlogCardProps {
+  image: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  link?: string;
+}
+
+export default function BlogCard({ image, category, title, excerpt, date, link }: BlogCardProps) {
+  const cardClasses = 'bg-white border border-gsc-border-gray rounded-2xl overflow-hidden transition-all duration-300 hover:border-gsc-blue hover:shadow-[0_4px_20px_rgba(39,51,173,0.1)] group block';
+
+  const cardBody = (
+    <>
+      <div className="overflow-hidden h-[200px]">
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
+      <div className="p-6">
+        <p className="text-xs font-inter font-medium text-gsc-orange uppercase tracking-wide mb-2">{category}</p>
+        <h4 className="text-base font-montserrat font-bold text-gsc-blue uppercase mb-2 line-clamp-2 leading-snug">{title}</h4>
+        <p className="text-sm text-gsc-medium-gray font-inter mb-4 line-clamp-3">{excerpt}</p>
+        <div className="flex items-center gap-2 text-gsc-medium-gray">
+          <Calendar className="w-3.5 h-3.5" />
+          <span className="text-xs font-inter">{date}</span>
+        </div>
+      </div>
+    </>
+  );
+
+  if (link) {
+    return (
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClasses}
+      >
+        {cardBody}
+      </a>
+    );
+  }
+
+  return (
+    <div className={`${cardClasses} cursor-default`}>
+      {cardBody}
+    </div>
+  );
+}
