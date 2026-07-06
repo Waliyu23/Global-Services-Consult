@@ -34,7 +34,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div>
             <Link to="/" className="flex items-center mb-4">
-              <img src="/footer_logo.png" alt="Global Services Consult" width={448} height={305} className="h-10 md:h-12 w-auto" loading="lazy" decoding="async" />
+              <img src="/header_logo.png" alt="Global Services Consult" width={448} height={305} className="h-10 md:h-12 w-auto" loading="lazy" decoding="async" />
             </Link>
             <p className="text-white/80 font-inter text-sm leading-relaxed mb-6">
               Making Education & Travel Easy for You
