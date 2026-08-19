@@ -5,7 +5,7 @@ import {
   GraduationCap, Plane, Briefcase, BookOpen, Truck,
   Calendar, FileEdit, Handshake, Trophy,
   ChevronDown, ArrowRight,
-  Facebook, Instagram, Linkedin, Youtube, MessageCircle, Phone, Send
+  Facebook, Instagram, Linkedin, Youtube, MessageCircle, Phone, Send, Music2
 } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -63,10 +63,10 @@ const services = [
 ];
 
 const stats = [
-  { number: 5000, suffix: '+', label: 'Students Assisted' },
+  { number: 2000, suffix: '+', label: 'Students Assisted' },
   { number: 50, suffix: '+', label: 'Partner Universities' },
   { number: 98, suffix: '%', label: 'Visa Success Rate' },
-  { number: 10, suffix: '+', label: 'Years of Experience' },
+  { number: 6, suffix: '+', label: 'Years of Experience' },
 ];
 
 const processSteps = [
@@ -126,7 +126,7 @@ const socialMediaItems = [
   },
   {
     icon: MessageCircle,
-    href: 'https://chat.whatsapp.com/JfPU73WhsjIAk9tDCq0nPI?mode=gi_t',
+    href: 'https://whatsapp.com/channel/0029Vb6F4LC3AzNUg7g6KP0j',
     label: 'WhatsApp',
     color: 'bg-[#25D366] text-white',
     size: 'h-16 w-16',
@@ -158,19 +158,27 @@ const socialMediaItems = [
   },
   {
     icon: Youtube,
-    href: 'https://youtube.com/@worldwidestudies-info?si=9JuhQBQR5B3QypMM',
+    href: 'https://youtube.com/@globalservicesconsult?si=fuiW4EJyzyrhIm4X',
     label: 'YouTube',
     color: 'bg-[#FF0000] text-white',
-    size: 'h-16 w-16',
+    size: 'h-20 w-20',
     style: { top: '78%', left: '28%', transform: 'translate(-50%, -50%)' },
   },
   {
     icon: Instagram,
-    href: 'https://www.instagram.com/',
+    href: 'https://www.instagram.com/global_services_consult_?igsh=MWI5Ymk4OWxpNXBkMQ%3D%3D&utm_source=qr',
     label: 'Instagram',
     color: 'bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
     size: 'h-14 w-14',
     style: { top: '82%', left: '70%', transform: 'translate(-50%, -50%)' },
+  },
+  {
+    icon: Music2,
+    href: 'https://www.tiktok.com/@globalservicesconsult?is_from_webapp=1&sender_device=pc',
+    label: 'TikTok',
+    color: 'bg-[#000000] text-white',
+    size: 'h-12 w-12',
+    style: { top: '86%', left: '50%', transform: 'translate(-50%, -50%)' },
   },
 ];
 
@@ -386,7 +394,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <ScrollReveal direction="left">
               <img
-                src="/assets/why-choose.jpg"
+                src="/assets/why-choose.PNG"
                 alt="Why Choose GSC"
                 className="w-full rounded-2xl object-cover aspect-[4/3]"
               />
@@ -570,7 +578,7 @@ export default function Home() {
                       className={`${item.size} ${item.color} absolute flex items-center justify-center rounded-full shadow-[0_16px_40px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_60px_rgba(15,23,42,0.22)]`}
                       style={{ ...item.style, position: 'absolute' }}
                     >
-                      <Icon className="h-6 w-6" />
+                      <Icon className={item.label === 'YouTube' ? 'h-8 w-8' : 'h-6 w-6'} />
                     </a>
                   );
                 })}
@@ -587,6 +595,41 @@ export default function Home() {
             >
               Follow Us
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* YouTube Channel */}
+      <section className="w-full bg-white px-6 py-16">
+        <div className="mx-auto grid max-w-[1140px] items-center gap-10 rounded-3xl bg-[#fff5f5] px-6 py-10 sm:px-10 lg:grid-cols-2">
+          <div>
+            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FF0000] text-white shadow-[0_12px_30px_rgba(255,0,0,0.22)]">
+              <Youtube className="h-8 w-8" aria-hidden="true" />
+            </div>
+            <p className="mb-2 text-xs font-montserrat font-semibold uppercase tracking-[2px] text-[#FF0000]">GSC on YouTube</p>
+            <h2 className="mb-3 text-2xl font-montserrat font-bold uppercase leading-tight text-gsc-blue md:text-3xl">
+              Latest From Our Channel
+            </h2>
+            <p className="mb-6 font-inter text-base leading-relaxed text-gsc-medium-gray">
+              Watch our newest education, travel, career, and scholarship content right here. The player updates automatically when a new video is published.
+            </p>
+            <a
+              href="https://www.youtube.com/@globalservicesconsult?sub_confirmation=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF0000] px-6 py-3 text-sm font-montserrat font-bold uppercase text-white transition-colors duration-300 hover:bg-[#cc0000]"
+            >
+              <Youtube className="h-4 w-4" /> Subscribe on YouTube
+            </a>
+          </div>
+          <div className="overflow-hidden rounded-2xl bg-black shadow-[0_16px_40px_rgba(15,23,42,0.18)]">
+            <iframe
+              className="aspect-video w-full"
+              src="https://www.youtube.com/embed?listType=playlist&list=UUtUW3yS-aJpJeC-6pj5xJJg"
+              title="Latest video from Global Services Consult"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

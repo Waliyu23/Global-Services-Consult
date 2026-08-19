@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, Youtube, Music2, MessageCircle, Send } from 'lucide-react';
 
 const quickLinks = [
   { label: 'Home', path: '/' },
@@ -19,11 +19,13 @@ const serviceLinks = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: 'https://www.facebook.com/share/1CaU744Mmr/?mibextid=wwXIfr' },
-  { icon: Twitter, href: 'https://chat.whatsapp.com/JfPU73WhsjIAk9tDCq0nPI?mode=gi_t' },
-  { icon: Instagram, href: 'https://t.me/+kozmbtmyNJI5YWI0' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/company/worldwidestudies-info/' },
-  { icon: Youtube, href: 'https://youtube.com/@worldwidestudies-info?si=9JuhQBQR5B3QypMM' },
+  { icon: Youtube, href: 'https://youtube.com/@globalservicesconsult?si=fuiW4EJyzyrhIm4X', label: 'YouTube' },
+  { icon: Music2, href: 'https://www.tiktok.com/@globalservicesconsult?is_from_webapp=1&sender_device=pc', label: 'TikTok' },
+  { icon: Facebook, href: 'https://www.facebook.com/share/1CaU744Mmr/?mibextid=wwXIfr', label: 'Facebook' },
+  { icon: Instagram, href: 'https://www.instagram.com/global_services_consult_?igsh=MWI5Ymk4OWxpNXBkMQ%3D%3D&utm_source=qr', label: 'Instagram' },
+  { icon: MessageCircle, href: 'https://whatsapp.com/channel/0029Vb6F4LC3AzNUg7g6KP0j', label: 'WhatsApp' },
+  { icon: Send, href: 'https://t.me/+kozmbtmyNJI5YWI0', label: 'Telegram' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/company/worldwidestudies-info/', label: 'LinkedIn' },
 ];
 
 export default function Footer() {
@@ -40,12 +42,14 @@ export default function Footer() {
               Making Education & Travel Easy for You
             </p>
             <div className="flex items-center gap-3">
-              {socialLinks.map((social, i) => (
+              {socialLinks.map((social) => (
                 <a
-                  key={i}
+                  key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-white hover:opacity-70 transition-opacity duration-300"
-                  aria-label="Social link"
+                  aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
