@@ -6,9 +6,11 @@ interface TeamCardProps {
   name: string;
   title: string;
   bio: string;
+  country?: string;
+  flag?: string;
 }
 
-export default function TeamCard({ photo, name, title, bio }: TeamCardProps) {
+export default function TeamCard({ photo, name, title, bio, country, flag }: TeamCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -16,7 +18,14 @@ export default function TeamCard({ photo, name, title, bio }: TeamCardProps) {
       <img src={photo} alt={name} width={400} height={280} className="w-full h-[280px] object-cover object-top" loading="lazy" decoding="async" />
       <div className="p-6">
         <h4 className="text-base font-montserrat font-bold text-gsc-blue uppercase mb-1">{name}</h4>
-        <p className="text-sm font-inter font-semibold text-gsc-orange mb-3">{title}</p>
+        <p className="mb-3 text-sm font-inter font-semibold text-gsc-orange">
+          {title}
+          {flag && country && (
+            <span className="ml-1" role="img" aria-label={`${country} flag`}>
+              , {flag} {country}
+            </span>
+          )}
+        </p>
         <p className={`text-sm text-gsc-medium-gray font-inter mb-4 ${isExpanded ? '' : 'line-clamp-3'}`}>
           {bio}
         </p>

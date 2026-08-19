@@ -18,8 +18,21 @@ const teamMembers = [
   { photo: '/assets/team/9.jpg', name: 'Mr. Abdurrahman Abdurrahman', title: 'Country Director, Nigeria', bio: 'Is a Computer Engineering student at Bayero University Kano (BUK), Nigeria, with a strong passion for technology, education, youth development, and international opportunities. His academic interests include computer systems, programming, networking, electronics, problem-solving, and emerging technologies. He is continuously developing his skills in software development, technical problem-solving, system analysis, and digital technology.' },
 ];
 
-const boardMembers = teamMembers.filter((member) => !member.title.includes('Country Director'));
-const countryHeads = teamMembers.filter((member) => member.title.includes('Country Director'));
+const boardMembers = [
+  teamMembers[0],
+  teamMembers[1],
+  teamMembers[2],
+  { ...teamMembers[3], title: 'Ass. Director of Media & Communication' },
+  teamMembers[4],
+  teamMembers[5],
+];
+
+const countryHeads = [
+  { ...teamMembers[3], title: 'Country Director', country: 'Bangladesh', flag: '🇧🇩' },
+  { ...teamMembers[6], title: 'Country Director', country: 'Thailand', flag: '🇹🇭' },
+  { ...teamMembers[7], title: 'Country Director', country: 'Sudan', flag: '🇸🇩' },
+  { ...teamMembers[8], title: 'Country Director', country: 'Nigeria', flag: '🇳🇬' },
+];
 
 const testimonials = [
   { quote: 'GSC helped me secure a full scholarship to study Computer Science at MIT. Their SOP editing and interview prep were exceptional. Forever grateful!', author: 'Kwame Asante', role: 'MIT Scholarship Recipient' },

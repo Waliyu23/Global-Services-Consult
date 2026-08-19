@@ -33,9 +33,9 @@ const contactMethods = [
   {
     icon: MapPin,
     title: 'Office Address',
-    detail: 'Central Region, Winneba',
+    detail: 'Ashanti Region, Kumasi',
     cta: 'Get Directions',
-    href: 'https://maps.google.com/?q=Central+Region%2C+Winneba',
+    href: 'https://maps.google.com/?q=Ashanti+Region%2C+Kumasi',
   },
 ];
 
@@ -111,7 +111,7 @@ export default function Contact() {
       {/* Google Map */}
       <section className="w-full relative" style={{ height: '450px' }}>
         <iframe
-          src="https://www.google.com/maps?q=Winneba%2C%20Central%20Region%20Ghana&output=embed"
+          src="https://www.google.com/maps?q=Kumasi%2C%20Ashanti%20Region%20Ghana&output=embed"
           width="100%"
           height="450"
           style={{ border: 0, filter: 'grayscale(0.2) saturate(0.8)' }}
@@ -130,13 +130,13 @@ export default function Contact() {
             Global Services Consult
           </p>
           <p className="text-sm text-gsc-dark-gray font-inter mb-2">
-            Central Region, Winneba
+            Ashanti Region, Kumasi
           </p>
           <p className="text-xs text-gsc-medium-gray font-inter mb-3">
             Mon — Fri: 9:00 AM — 6:00 PM (GMT)
           </p>
           <a
-            href="https://maps.google.com/?q=123+Global+Avenue+New+York+NY+10001"
+            href="https://maps.google.com/?q=Ashanti+Region%2C+Kumasi"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-montserrat font-bold text-gsc-blue hover:text-gsc-orange transition-colors duration-300"

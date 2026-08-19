@@ -99,7 +99,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-white/70 mt-0.5 shrink-0" />
-                <span className="text-white/80 font-inter text-sm">Central Region, Winneba</span>
+                <span className="text-white/80 font-inter text-sm">Ashanti Region, Kumasi</span>
               </li>
             </ul>
             <a
