@@ -634,6 +634,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Sponsorship */}
+      <section className="w-full bg-gsc-light-blue px-6 py-14">
+        <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-center gap-6 text-center sm:flex-row sm:text-left">
+          <a
+            href="https://worldwidestudies.info/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit WorldwideStudies.info"
+            className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full transition-transform duration-300 hover:scale-105"
+          >
+            <img
+              src="/partnership/wws..jpeg"
+              alt="WorldwideStudies.info"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <p className="mb-2 text-xs font-montserrat font-semibold uppercase tracking-[2px] text-gsc-orange">Our Sponsor</p>
+            <a
+              href="https://worldwidestudies.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xl font-montserrat font-bold uppercase leading-tight text-gsc-blue transition-colors hover:text-gsc-orange sm:text-2xl"
+            >
+              Powered by WorldwideStudies.info
+            </a>
+            <p className="mt-2 max-w-2xl font-inter text-sm leading-relaxed text-gsc-medium-gray">
+              Global Services Consult is proudly powered by WorldwideStudies.info, connecting students with global education opportunities.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <CTABanner
         heading="Ready to Start Your Global Journey?"

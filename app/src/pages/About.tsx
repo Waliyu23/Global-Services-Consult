@@ -18,6 +18,9 @@ const teamMembers = [
   { photo: '/assets/team/9.jpg', name: 'Mr. Abdurrahman Abdurrahman', title: 'Country Director, Nigeria', bio: 'Is a Computer Engineering student at Bayero University Kano (BUK), Nigeria, with a strong passion for technology, education, youth development, and international opportunities. His academic interests include computer systems, programming, networking, electronics, problem-solving, and emerging technologies. He is continuously developing his skills in software development, technical problem-solving, system analysis, and digital technology.' },
 ];
 
+const boardMembers = teamMembers.filter((member) => !member.title.includes('Country Director'));
+const countryHeads = teamMembers.filter((member) => member.title.includes('Country Director'));
+
 const testimonials = [
   { quote: 'GSC helped me secure a full scholarship to study Computer Science at MIT. Their SOP editing and interview prep were exceptional. Forever grateful!', author: 'Kwame Asante', role: 'MIT Scholarship Recipient' },
   { quote: 'After struggling with my visa application twice, GSC stepped in and got my UK student visa approved in just 10 days. Their expertise is unmatched.', author: 'Fatima Al-Hassan', role: 'UK Student Visa Client' },
@@ -115,7 +118,25 @@ export default function About() {
             description="Experienced professionals dedicated to guiding GSC and ensuring the highest standards of service."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, i) => (
+            {boardMembers.map((member, i) => (
+              <ScrollReveal key={member.name} delay={i * 0.15}>
+                <TeamCard {...member} />
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Country Heads */}
+      <section className="w-full py-20 px-6 bg-white">
+        <div className="max-w-[1140px] mx-auto">
+          <SectionHeading
+            eyebrow="Global Representation"
+            heading="Meet Our Country Heads"
+            description="Our country heads connect GSC with students and opportunities across their regions."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {countryHeads.map((member, i) => (
               <ScrollReveal key={member.name} delay={i * 0.15}>
                 <TeamCard {...member} />
               </ScrollReveal>
