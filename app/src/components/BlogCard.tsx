@@ -1,5 +1,9 @@
 import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CardImage from '@/components/CardImage';
+
+/** Shown when a post has no cover image, or its image fails to load. */
+const FALLBACK_IMAGE = '/assets/featured-article.jpg';
 
 interface BlogCardProps {
   image: string;
@@ -12,17 +16,11 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ image, category, title, excerpt, date, link, slug }: BlogCardProps) {
-  const cardClasses = 'bg-white border border-gsc-border-gray rounded-2xl overflow-hidden transition-all duration-300 hover:border-gsc-blue hover:shadow-[0_4px_20px_rgba(39,51,173,0.1)] group block';
+  const cardClasses = 'bg-white border border-gsc-border-gray rounded-2xl overflow-hidden transition-all duration-300 hover:border-gsc-blue hover:shadow-[0_4px_20px_rgba(39,51,173,0.1)] group flex flex-col h-full';
 
   const cardBody = (
     <>
-      <div className="overflow-hidden h-[200px]">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </div>
+      <CardImage src={image} fallback={FALLBACK_IMAGE} alt={title} />
       <div className="p-6">
         <p className="text-xs font-inter font-medium text-gsc-orange uppercase tracking-wide mb-2">{category}</p>
         <h4 className="text-base font-montserrat font-bold text-gsc-blue uppercase mb-2 line-clamp-2 leading-snug">{title}</h4>

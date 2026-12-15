@@ -119,7 +119,7 @@ export default function Opportunities() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {paginated.map((opp, i) => (
-              <ScrollReveal key={opp.id} delay={i * 0.1}>
+              <ScrollReveal key={opp.id} delay={i * 0.1} className="h-full">
                 <OpportunityCard {...opp} />
               </ScrollReveal>
             ))}
