@@ -14,7 +14,7 @@ import BackToTop from '@/components/BackToTop';
 import { Bell, MessageCircle, X } from 'lucide-react';
 import { ContentLoading } from '@/components/ContentStates';
 
-// Loaded on demand so visitors never download the admin dashboard or the Markdown renderer up front.
+// Loaded on demand so visitors never download the admin dashboard or the detail pages up front.
 const AdminApp = lazy(() => import('@/admin/AdminApp'));
 const OpportunityDetail = lazy(() => import('@/pages/OpportunityDetail'));
 const BlogPost = lazy(() => import('@/pages/BlogPost'));

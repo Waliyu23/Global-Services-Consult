@@ -97,9 +97,14 @@ Go to `https://www.globalservicesconsult.com/admin` and sign in.
 - **Editor**: the URL slug is generated from the title. **Save draft** keeps an
   item hidden. **Publish** makes it live immediately. **Preview** opens the real
   page, which only admins can see while the item is a draft.
-- **Full details / Article** fields use Markdown (`## Heading`, `**bold**`,
-  `- list`, `[link](https://...)`). Use **Insert image** to upload a picture
-  into the text, and the **Preview** tab to check the result.
+- **Full details / Article** fields use a visual editor, similar to the
+  WordPress classic editor. The toolbar has paragraph and Heading 1–6 styles,
+  bold, italic, underline, strikethrough, text colour, bulleted and numbered
+  lists (with indent/outdent for sub-points), quotes, alignment, links (with an
+  "open in a new tab" option), image upload, a horizontal line, clear
+  formatting, and undo/redo. The usual shortcuts work (Ctrl+B, Ctrl+I, Ctrl+U,
+  Ctrl+Z). Text pasted from Word or Google Docs keeps its formatting. The
+  **HTML** tab shows the source for small fixes.
 - **Feature on homepage**: the homepage shows up to 3 featured opportunities,
   newest first. If none are featured, it shows the newest ones.
 - Images: JPG, PNG, WebP or GIF, up to 5 MB.
@@ -123,8 +128,12 @@ even against someone calling the API directly:
   links that are not `http(s)://` (so `javascript:` links cannot be stored).
   Audit columns (`created_by`, `updated_by`, `created_at`, `published_at`) are
   set by a trigger and cannot be faked.
-- **Safe rendering**: Markdown is rendered without raw HTML, and unsafe URLs
-  are stripped, so content cannot inject scripts into the site.
+- **Safe rendering**: editor content is stored as HTML and cleaned with
+  DOMPurify before it is shown on the site. Only formatting tags are kept;
+  scripts, event handlers, iframes and forms are removed; links must be
+  `http(s)`, `mailto:`, `tel:` or site-relative; images must be `https`; and
+  inline styles are reduced to text colour and alignment. New-tab links get
+  `rel="noopener noreferrer"`.
 - **Sessions**: login, rate limiting and token refresh are handled by Supabase
   Auth. Error messages never reveal whether an email has an account. Admins
   are signed out automatically after 60 minutes of inactivity.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -7,10 +7,13 @@ import { z } from 'zod';
 import { createBlogPost, deleteBlogPost, getBlogPost, updateBlogPost } from '@/admin/api';
 import { CharacterCount, EditorHeader, SidebarSection } from '@/admin/editor';
 import { statusFor, useUnsavedChangesWarning, type SaveIntent } from '@/admin/editor-utils';
-import { AdminSpinner, ConfirmDeleteButton, Field, ImageField, MarkdownField, inputClasses } from '@/admin/ui';
+import { AdminSpinner, ConfirmDeleteButton, Field, ImageField, inputClasses } from '@/admin/ui';
 import { useLoader } from '@/admin/useLoader';
-import { SLUG_PATTERN, estimateReadTime, formatLongDate, slugify } from '@/lib/format';
+import { SLUG_PATTERN, estimateReadTime, formatLongDate, slugify, stripHtml } from '@/lib/format';
 import { BLOG_CATEGORIES, type BlogPostInput, type BlogPostRow } from '@/types/content';
+
+// The editor library is large: load it only when an editor page opens.
+const RichTextEditor = lazy(() => import('@/admin/RichTextEditor'));
 
 const schema = z.object({
   title: z.string().trim().min(1, 'Give the post a title.').max(200, 'Keep the title under 200 characters.'),
@@ -203,22 +206,24 @@ export default function BlogPostEditorPage() {
             <p className="mb-1.5 font-inter text-sm font-semibold text-gsc-dark-gray">
               Article <span className="text-red-600" aria-hidden="true">*</span>
             </p>
-            <p className="mb-2 font-inter text-xs text-gsc-medium-gray">
-              {values.content.trim() ? `About ${estimateReadTime(values.content)}.` : 'Write the full article. Use Preview to check how it will look.'}
+            <p className="-mb-5 font-inter text-xs text-gsc-medium-gray">
+              {values.content.trim() ? `About ${estimateReadTime(stripHtml(values.content))}.` : 'Write the full article.'}
             </p>
             <Controller
               control={control}
               name="content"
               render={({ field }) => (
-                <MarkdownField
+                <Suspense fallback={<AdminSpinner label="Loading editor..." />}>
+                <RichTextEditor
                   id="content"
                   value={field.value}
                   onChange={field.onChange}
                   folder="blog"
-                  rows={22}
+                  minHeight={480}
                   invalid={Boolean(errors.content)}
-                  placeholder={'Start with an introduction...\n\n## First section\nYour text here.'}
+                  placeholder="Start with an introduction..."
                 />
+                </Suspense>
               )}
             />
             {errors.content && <p className="mt-1.5 font-inter text-xs font-medium text-red-600" role="alert">{errors.content.message}</p>}

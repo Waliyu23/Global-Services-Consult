@@ -1,6 +1,6 @@
 import { blogPosts as fallbackBlogPosts, type BlogPost } from '@/data/blog';
 import { opportunities as fallbackOpportunities, type Opportunity } from '@/data/opportunities';
-import { estimateReadTime, formatDeadline, formatLongDate } from '@/lib/format';
+import { estimateReadTime, formatDeadline, formatLongDate, stripHtml } from '@/lib/format';
 import type { BlogPostRow, OpportunityRow } from '@/types/content';
 
 // The Supabase client is loaded on demand so it stays out of the first page load.
@@ -68,7 +68,7 @@ export function mapBlogPostRow(row: BlogListRow): BlogPost {
     content: row.content,
     author: row.author_name ?? undefined,
     date: formatLongDate(row.published_at),
-    readTime: estimateReadTime(row.content || row.excerpt),
+    readTime: estimateReadTime(stripHtml(row.content || row.excerpt)),
     isDraft: row.status !== 'published',
   };
 }

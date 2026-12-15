@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import CTABanner from '@/components/CTABanner';
-import MarkdownContent from '@/components/MarkdownContent';
+import RichContent from '@/components/RichContent';
 import { ContentLoading, ContentNotFound, DraftPreviewBanner } from '@/components/ContentStates';
 import type { BlogPost as BlogPostItem } from '@/data/blog';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -106,7 +106,7 @@ export default function BlogPost() {
                 className="mb-12 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             )}
-            <MarkdownContent>{body}</MarkdownContent>
+            <RichContent>{body}</RichContent>
             <div className="mt-14 border-t border-gsc-border-gray pt-8">
               <Link
                 to="/resources"

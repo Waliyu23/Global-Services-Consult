@@ -65,7 +65,7 @@
   }
 }
 
-/* Long-form content written in the admin dashboard (Markdown). */
+/* Long-form content written in the admin dashboard's visual editor. */
 @layer components {
   .gsc-prose {
     @apply font-inter text-base leading-relaxed text-gsc-dark-gray;
@@ -83,12 +83,30 @@
   .gsc-prose h2 { @apply text-2xl; }
   .gsc-prose h3 { @apply text-xl; }
   .gsc-prose h4 { @apply text-lg; }
+  .gsc-prose h5 { @apply text-base; }
+  .gsc-prose h6 { @apply text-sm; }
+  .gsc-prose h5,
+  .gsc-prose h6 {
+    @apply mt-8 normal-case leading-snug;
+  }
+  .gsc-prose u { @apply underline underline-offset-2; }
+  .gsc-prose s { @apply line-through; }
+  .gsc-prose strong { @apply font-semibold text-gsc-dark-gray; }
+  .gsc-prose li > p + p { @apply mt-2; }
   .gsc-prose a {
     @apply font-semibold text-gsc-blue underline decoration-gsc-orange decoration-2 underline-offset-4 hover:text-gsc-orange;
   }
   .gsc-prose ul { @apply list-disc space-y-2 pl-6; }
   .gsc-prose ol { @apply list-decimal space-y-2 pl-6; }
   .gsc-prose li > p { @apply mt-0; }
+  /* Nested lists, like a word processor: • ◦ ▪ and 1. a. i. */
+  .gsc-prose ul ul { list-style-type: circle; }
+  .gsc-prose ul ul ul { list-style-type: square; }
+  .gsc-prose ol ol { list-style-type: lower-alpha; }
+  .gsc-prose ol ol ol { list-style-type: lower-roman; }
+  .gsc-prose li > ul,
+  .gsc-prose li > ol { @apply mt-2; }
+  .gsc-prose li::marker { @apply text-gsc-blue; }
   .gsc-prose blockquote {
     @apply border-l-4 border-gsc-orange bg-gsc-light-blue/60 px-5 py-3 italic text-gsc-blue;
   }
@@ -115,5 +133,28 @@
   }
   .admin-icon-btn {
     @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-gsc-medium-gray transition-colors duration-200 hover:bg-gsc-light-blue hover:text-gsc-blue disabled:opacity-50;
+  }
+}
+
+/* Admin visual editor (Tiptap) */
+@layer components {
+  .rte-content.ProseMirror {
+    @apply cursor-text;
+  }
+  .rte-content.ProseMirror > * + * {
+    @apply mt-4;
+  }
+  .rte-content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-gsc-medium-gray/70;
+  }
+  .rte-content img.ProseMirror-selectednode {
+    @apply outline outline-4 outline-gsc-blue/40;
+  }
+  .rte-content hr.ProseMirror-selectednode {
+    @apply border-gsc-blue;
+  }
+  .rte-content a {
+    @apply cursor-text;
   }
 }

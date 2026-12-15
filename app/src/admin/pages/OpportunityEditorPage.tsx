@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -7,10 +7,13 @@ import { z } from 'zod';
 import { createOpportunity, deleteOpportunity, getOpportunity, updateOpportunity } from '@/admin/api';
 import { CharacterCount, EditorHeader, SidebarSection } from '@/admin/editor';
 import { statusFor, useUnsavedChangesWarning, type SaveIntent } from '@/admin/editor-utils';
-import { AdminSpinner, ConfirmDeleteButton, Field, ImageField, MarkdownField, inputClasses } from '@/admin/ui';
+import { AdminSpinner, ConfirmDeleteButton, Field, ImageField, inputClasses } from '@/admin/ui';
 import { useLoader } from '@/admin/useLoader';
 import { SLUG_PATTERN, slugify } from '@/lib/format';
 import { OPPORTUNITY_TYPES, type OpportunityInput, type OpportunityRow } from '@/types/content';
+
+// The editor library is large: load it only when an editor page opens.
+const RichTextEditor = lazy(() => import('@/admin/RichTextEditor'));
 
 const httpUrl = (value: string) => {
   try {
@@ -254,22 +257,24 @@ export default function OpportunityEditorPage() {
           </Field>
 
           <div>
-            <p className="mb-1.5 font-inter text-sm font-semibold text-gsc-dark-gray">Full details</p>
-            <p className="mb-2 font-inter text-xs text-gsc-medium-gray">
+            <p className="font-inter text-sm font-semibold text-gsc-dark-gray">Full details</p>
+            <p className="-mb-5 font-inter text-xs text-gsc-medium-gray">
               Eligibility, benefits, required documents, how to apply... Optional.
             </p>
             <Controller
               control={control}
               name="details"
               render={({ field }) => (
-                <MarkdownField
+                <Suspense fallback={<AdminSpinner label="Loading editor..." />}>
+                <RichTextEditor
                   id="details"
                   value={field.value}
                   onChange={field.onChange}
                   folder="opportunities"
                   invalid={Boolean(errors.details)}
-                  placeholder={'## Eligibility\n- Citizens of ...\n\n## Benefits\n- Full tuition ...'}
+                  placeholder="Eligibility, benefits, required documents, how to apply..."
                 />
+                </Suspense>
               )}
             />
             {errors.details && <p className="mt-1.5 font-inter text-xs font-medium text-red-600">{errors.details.message}</p>}

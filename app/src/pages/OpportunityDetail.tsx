@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Building2, CalendarClock, ExternalLink } from 'lucide-react';
 import CTABanner from '@/components/CTABanner';
-import MarkdownContent from '@/components/MarkdownContent';
+import RichContent from '@/components/RichContent';
 import { ContentLoading, ContentNotFound, DraftPreviewBanner } from '@/components/ContentStates';
 import type { Opportunity } from '@/data/opportunities';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -96,7 +96,7 @@ export default function OpportunityDetail() {
                 <img src={item.image} alt="" className="mb-10 aspect-[16/9] w-full rounded-2xl object-cover" />
               )}
               <p className="mb-8 font-inter text-lg leading-relaxed text-gsc-dark-gray">{item.description}</p>
-              {item.details?.trim() && <MarkdownContent>{item.details}</MarkdownContent>}
+              {item.details?.trim() && <RichContent>{item.details}</RichContent>}
             </div>
 
             <aside className="h-fit rounded-2xl border border-gsc-border-gray p-6 lg:sticky lg:top-[100px]">

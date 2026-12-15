@@ -52,6 +52,15 @@ export function formatDeadline(deadline: string | null, note: string | null): st
   return note?.trim() || 'Deadline: Rolling';
 }
 
+/** Rough plain text from stored HTML, for word counts (not for display). */
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<(br|\/p|\/h[1-6]|\/li|\/blockquote)\s*\/?>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ');
+}
+
 export function estimateReadTime(text: string): string {
   const words = text.split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
