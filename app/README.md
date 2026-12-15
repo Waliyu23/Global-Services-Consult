@@ -68,8 +68,9 @@ In Supabase, open **Project Settings → API Keys** (or the **Connect** button)
 and copy the **Project URL** and the **publishable** key (older projects call
 it the `anon` key).
 
-- **Vercel**: Project → Settings → Environment Variables. Add the two variables
-  below for Production (and Preview), then redeploy.
+- **This site**: the values are stored in [`.env.production`](.env.production)
+  and are used by every production build, so no Vercel settings are needed.
+  Variables set in Vercel (Settings → Environment Variables) override this file.
 - **Locally**: `cp .env.example .env` and fill them in.
 
 ```bash
