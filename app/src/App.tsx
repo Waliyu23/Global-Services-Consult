@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -12,6 +12,12 @@ import Contact from '@/pages/Contact';
 import Apply from '@/pages/Apply';
 import BackToTop from '@/components/BackToTop';
 import { Bell, MessageCircle, X } from 'lucide-react';
+import { ContentLoading } from '@/components/ContentStates';
+
+// Loaded on demand so visitors never download the admin dashboard or the Markdown renderer up front.
+const AdminApp = lazy(() => import('@/admin/AdminApp'));
+const OpportunityDetail = lazy(() => import('@/pages/OpportunityDetail'));
+const BlogPost = lazy(() => import('@/pages/BlogPost'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,7 +43,23 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/opportunities" element={<Opportunities />} />
+          <Route
+            path="/opportunities/:slug"
+            element={
+              <Suspense fallback={<ContentLoading label="Loading opportunity..." />}>
+                <OpportunityDetail />
+              </Suspense>
+            }
+          />
           <Route path="/resources" element={<Resources />} />
+          <Route
+            path="/resources/:slug"
+            element={
+              <Suspense fallback={<ContentLoading label="Loading article..." />}>
+                <BlogPost />
+              </Suspense>
+            }
+          />
           <Route path="/contact" element={<Contact />} />
           <Route path="/apply" element={<Apply />} />
         </Routes>
@@ -169,6 +191,21 @@ function ChannelSubscriptionPopup() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminArea = pathname === '/admin' || pathname.startsWith('/admin/');
+
+  if (isAdminArea) {
+    return (
+      <Suspense fallback={<ContentLoading label="Loading dashboard..." />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+
+  return <PublicSite />;
+}
+
+function PublicSite() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {

@@ -16,8 +16,8 @@ import ProcessStep from '@/components/ProcessStep';
 import FAQItem from '@/components/FAQItem';
 import CTABanner from '@/components/CTABanner';
 import OpportunityCard from '@/components/OpportunityCard';
-import { opportunities } from '@/data/opportunities';
-import { getWordPressOpportunities } from '@/lib/wordpress';
+import type { Opportunity } from '@/data/opportunities';
+import { fetchFeaturedOpportunities } from '@/lib/content';
 
 const services = [
   {
@@ -192,8 +192,7 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [featuredOpportunities, setFeaturedOpportunities] = useState(opportunities.slice(0, 3));
-  const [opportunityStatus, setOpportunityStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
+  const [featuredOpportunities, setFeaturedOpportunities] = useState<Opportunity[]>([]);
   const [activeService, setActiveService] = useState(0);
   const [slidePosition, setSlidePosition] = useState(0);
   const [isResettingSlide, setIsResettingSlide] = useState(false);
@@ -231,14 +230,12 @@ export default function Home() {
     let isMounted = true;
 
     const loadFeaturedOpportunities = async () => {
-      const items = await getWordPressOpportunities();
+      const { items } = await fetchFeaturedOpportunities(3);
       if (!isMounted) {
         return;
       }
 
-      const isFallback = items === opportunities;
-      setFeaturedOpportunities((isFallback ? opportunities : items).slice(0, 3));
-      setOpportunityStatus(isFallback ? 'fallback' : 'live');
+      setFeaturedOpportunities(items);
     };
 
     void loadFeaturedOpportunities();
@@ -488,16 +485,6 @@ export default function Home() {
               <p className="text-base text-gsc-medium-gray font-inter max-w-xl leading-relaxed">
                 Handpicked opportunities updated regularly to help you stay ahead.
               </p>
-              {opportunityStatus === 'loading' && (
-                <p className="text-sm text-gsc-medium-gray font-inter mt-2">
-                  Syncing opportunities from WordPress...
-                </p>
-              )}
-              {opportunityStatus === 'fallback' && (
-                <p className="text-sm text-gsc-orange font-inter mt-2">
-                  Showing fallback opportunities because WordPress is not reachable.
-                </p>
-              )}
             </div>
             <Link
               to="/opportunities"

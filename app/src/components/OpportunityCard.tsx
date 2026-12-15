@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const badgeColors: Record<string, string> = {
   Scholarship: 'bg-gsc-blue',
@@ -7,6 +8,8 @@ const badgeColors: Record<string, string> = {
   Course: 'bg-purple-600',
   Internship: 'bg-teal-600',
   Exchange: 'bg-red-700',
+  Job: 'bg-sky-700',
+  Other: 'bg-gray-600',
 };
 
 interface OpportunityCardProps {
@@ -16,9 +19,10 @@ interface OpportunityCardProps {
   deadline: string;
   description: string;
   link?: string;
+  slug?: string;
 }
 
-export default function OpportunityCard({ type, title, organization, deadline, description, link }: OpportunityCardProps) {
+export default function OpportunityCard({ type, title, organization, deadline, description, link, slug }: OpportunityCardProps) {
   const cardClasses = 'bg-white border border-gsc-border-gray rounded-2xl p-6 transition-all duration-300 hover:border-gsc-blue hover:shadow-[0_4px_20px_rgba(39,51,173,0.1)] group';
 
   const cardBody = (
@@ -36,6 +40,14 @@ export default function OpportunityCard({ type, title, organization, deadline, d
       </div>
     </>
   );
+
+  if (slug) {
+    return (
+      <Link to={`/opportunities/${slug}`} className={`${cardClasses} cursor-pointer block`}>
+        {cardBody}
+      </Link>
+    );
+  }
 
   if (link) {
     return (

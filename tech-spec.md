@@ -161,9 +161,11 @@ Embedded via `<iframe>` with Google Maps embed URL. No Google Maps JS SDK or API
 
 WhatsApp button links to `https://wa.me/[phone]` format. No WhatsApp Business API integration needed.
 
-### No Backend
+### Backend
 
-All form submissions are client-side mock (no API calls). The Appointment and Application forms show success state without network requests. This is a presentational/static website build.
+Opportunities and blog posts are stored in Supabase (Postgres + Auth + Storage) and managed from the admin dashboard at `/admin`. See `app/README.md` for setup and the security model.
+
+The Appointment and Application forms are still client-side mock (no API calls): they show a success state without network requests.
 
 ### No shadcn/ui
 

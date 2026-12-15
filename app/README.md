@@ -1,81 +1,157 @@
-# GSC Frontend + WordPress Integration
+# Global Services Consult website + admin dashboard
 
-This React app now fetches `Opportunities` and `Resources` content from WordPress (`https://globalservicesconsult.com`) using the WordPress REST API.
+React + Vite site for globalservicesconsult.com, with a secure admin dashboard at
+`/admin` where staff can post and update **opportunities** and **blog posts**
+without touching code. Content is stored in [Supabase](https://supabase.com)
+(Postgres database, login and image storage).
 
-If WordPress is unreachable, the frontend automatically falls back to local static data so pages still render.
+| Area | URL | Who |
+|---|---|---|
+| Public site | `/`, `/opportunities`, `/opportunities/<slug>`, `/resources`, `/resources/<slug>` | Everyone |
+| Admin dashboard | `/admin` | Admin accounts only |
 
-## Run Locally
+If Supabase is not configured, the public site still works and shows the
+built-in sample content from `src/data/`. The dashboard then explains that it
+is not connected.
+
+---
+
+## One-time setup (about 15 minutes)
+
+### 1. Create the Supabase project
+
+1. Sign up at supabase.com and create a new project. Choose a region close to
+   your visitors, and save the database password somewhere safe.
+2. Open **SQL Editor → New query**, paste all of
+   [`supabase/migrations/20261215000000_admin_cms.sql`](supabase/migrations/20261215000000_admin_cms.sql)
+   and click **Run**. This creates the tables, the security rules and the
+   `media` image bucket. It is safe to run again.
+3. (Optional) Run [`supabase/seed.sql`](supabase/seed.sql) the same way to load
+   the opportunities and articles the site shows today, so nothing disappears
+   when you switch over. Note: those sample deadlines are in 2025, so you will
+   probably want to update or unpublish them.
+
+### 2. Lock down sign-ups and create the admin account(s)
+
+1. **Authentication → Sign In / Providers → Email**: turn **off**
+   "Allow new users to sign up". Admin accounts are created by you only.
+   (Even if someone did sign up, the database rules give them no access.)
+2. **Authentication → Users → Add user → Create new user**: enter the admin's
+   email and a strong password (12+ characters), and tick **Auto Confirm User**.
+3. Copy the new user's **UID**, then in the **SQL Editor** run:
+
+   ```sql
+   insert into public.admins (user_id) values ('PASTE-THE-UID-HERE');
+   ```
+
+   Only accounts listed in `public.admins` can manage content. Admin access
+   can only be granted from the Supabase dashboard, never from the website.
+
+To remove someone's access: `delete from public.admins where user_id = '...';`
+(or delete the user under Authentication → Users).
+
+### 3. Allow password-reset emails to return to the site
+
+**Authentication → URL Configuration**:
+
+- **Site URL**: `https://www.globalservicesconsult.com`
+- **Redirect URLs**: add `https://www.globalservicesconsult.com/admin/update-password`
+  (and `http://localhost:3000/admin/update-password` for local testing).
+
+Supabase's built-in email sender is limited to a few emails per hour. For
+reliable password-reset emails, set up custom SMTP under
+**Authentication → Emails → SMTP Settings**.
+
+### 4. Connect the website
+
+In Supabase, open **Project Settings → API Keys** (or the **Connect** button)
+and copy the **Project URL** and the **publishable** key (older projects call
+it the `anon` key).
+
+- **Vercel**: Project → Settings → Environment Variables. Add the two variables
+  below for Production (and Preview), then redeploy.
+- **Locally**: `cp .env.example .env` and fill them in.
+
+```bash
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-or-anon-key
+```
+
+> **Never** use the `service_role` / secret key here. Every `VITE_` variable is
+> visible in the browser. The publishable key is designed to be public: the
+> database rules below are what protect your content.
+
+The Vercel project's **Root Directory** must be `app` (where `vercel.json`
+lives), so that page links such as `/about` or `/admin` work when opened directly.
+
+---
+
+## Using the dashboard
+
+Go to `https://www.globalservicesconsult.com/admin` and sign in.
+
+- **Dashboard**: counts of published and draft items, and recently edited items.
+- **Opportunities / Blog posts**: search, filter by status, edit, preview,
+  publish or unpublish, and delete (with confirmation).
+- **Editor**: the URL slug is generated from the title. **Save draft** keeps an
+  item hidden. **Publish** makes it live immediately. **Preview** opens the real
+  page, which only admins can see while the item is a draft.
+- **Full details / Article** fields use Markdown (`## Heading`, `**bold**`,
+  `- list`, `[link](https://...)`). Use **Insert image** to upload a picture
+  into the text, and the **Preview** tab to check the result.
+- **Feature on homepage**: the homepage shows up to 3 featured opportunities,
+  newest first. If none are featured, it shows the newest ones.
+- Images: JPG, PNG, WebP or GIF, up to 5 MB.
+
+---
+
+## Security model
+
+Security is enforced by the database, not by the browser code, so it holds
+even against someone calling the API directly:
+
+- **Row Level Security** on every table:
+  - Visitors (anonymous) can only read items whose status is `published`.
+  - Signed-in users can only read drafts, or create, edit or delete anything,
+    if their user id is in `public.admins`.
+  - Nobody can add rows to `public.admins` through the API.
+- **Storage**: anyone can view images. Only admins can upload or delete them,
+  only in the `media` bucket. Images only, up to 5 MB. SVG is blocked because
+  it can carry scripts.
+- **Database checks** reject malformed slugs, unknown opportunity types, and
+  links that are not `http(s)://` (so `javascript:` links cannot be stored).
+  Audit columns (`created_by`, `updated_by`, `created_at`, `published_at`) are
+  set by a trigger and cannot be faked.
+- **Safe rendering**: Markdown is rendered without raw HTML, and unsafe URLs
+  are stripped, so content cannot inject scripts into the site.
+- **Sessions**: login, rate limiting and token refresh are handled by Supabase
+  Auth. Error messages never reveal whether an email has an account. Admins
+  are signed out automatically after 60 minutes of inactivity.
+- **Headers** (`vercel.json`): `/admin` is `noindex`, cannot be framed
+  (clickjacking), and is not cached. `robots.txt` also excludes `/admin`.
+
+Recommended extras: enable **leaked password protection** and **MFA** in
+Supabase Auth settings, and keep the number of admin accounts small.
+
+---
+
+## Development
 
 ```bash
 npm install
-cp .env.example .env
-npm run dev
+cp .env.example .env   # fill in the Supabase values
+npm run dev            # http://localhost:3000
+npm run build
 ```
 
-## Environment Variables
+Code map:
 
-Use `.env` to point the frontend to your WordPress backend:
-
-```bash
-VITE_WORDPRESS_URL=https://globalservicesconsult.com
-VITE_WORDPRESS_API_BASE_URL=https://globalservicesconsult.com/wp-json/wp/v2
-VITE_WP_OPPORTUNITIES_POST_TYPE=opportunities
-VITE_WP_RESOURCES_POST_TYPE=posts
-```
-
-Notes:
-- If your opportunities custom post type slug is `opportunity`, set `VITE_WP_OPPORTUNITIES_POST_TYPE=opportunity`.
-- If resources are a custom post type, set `VITE_WP_RESOURCES_POST_TYPE=resources`.
-
-## Required WordPress Plugins
-
-Install these in WordPress admin (`Plugins -> Add New`):
-
-1. `Custom Post Type UI`  
-Purpose: create/manage custom post types without code.
-
-2. `Advanced Custom Fields (ACF)`  
-Purpose: add structured fields for opportunities.
-Note: ACF already supports REST API integration in modern versions, so an extra "ACF to REST" plugin is usually not required.
-
-## WordPress Setup
-
-1. Create custom post type for opportunities:
-- Post type slug: `opportunities` (or `opportunity`, but match `.env`).
-- Enable `Show in REST API`.
-- Publish a few opportunity entries.
-
-2. Resources content:
-- You can use normal blog posts (`posts`) or create a `resources` post type.
-- If using a custom type, enable `Show in REST API`.
-
-3. Add ACF fields to Opportunities:
-- `type` (Text or Select)
-- `organization` (Text)
-- `deadline` (Text or Date)
-- `external_url` (URL)
-- Ensure the field group is visible to REST.
-
-4. Confirm endpoints in browser:
-- `https://globalservicesconsult.com/wp-json/wp/v2/opportunities?_embed=1`
-- `https://globalservicesconsult.com/wp-json/wp/v2/posts?_embed=1`
-
-If one returns `404`, update `.env` endpoint slugs accordingly.
-
-5. If frontend and WordPress are on different domains:
-- Configure CORS on your web server (Nginx/Apache/Cloudflare) to allow your frontend origin to call `/wp-json/*`.
-
-## What The Frontend Now Does
-
-- `Opportunities` page:
-  - Fetches live opportunities from WordPress.
-  - Builds category filters dynamically from fetched data.
-  - Keeps search and pagination.
-
-- `Resources` page:
-  - Fetches live resources/articles from WordPress.
-  - Uses newest article as featured article.
-  - Builds category filters dynamically.
-
-- `Home` page:
-  - Shows latest 3 opportunities from WordPress.
+- `src/admin/`: the dashboard (lazy-loaded, so visitors never download it).
+  - `auth.tsx`, `auth-context.ts`: session and admin check, route guard, idle sign-out.
+  - `api.ts`: all database and storage calls.
+  - `pages/`: login, password reset, dashboard, lists and editors.
+- `src/lib/content.ts`: public read queries (published content only), with a
+  fallback to `src/data/` when Supabase is not configured.
+- `src/pages/OpportunityDetail.tsx`, `src/pages/BlogPost.tsx`: public detail pages.
+- `supabase/migrations/`: database schema and security rules.
+- `supabase/seed.sql`: starter content.

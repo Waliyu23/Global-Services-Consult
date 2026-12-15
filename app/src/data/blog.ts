@@ -1,12 +1,18 @@
 export interface BlogPost {
-  id: number;
+  id: number | string;
   image: string;
   category: string;
   title: string;
   excerpt: string;
   date: string;
+  /** External link (used by the built-in fallback data). */
   link?: string;
   readTime?: string;
+  /** Set for posts managed in the admin dashboard; links to /resources/:slug. */
+  slug?: string;
+  content?: string;
+  author?: string;
+  isDraft?: boolean;
 }
 
 export const blogPosts: BlogPost[] = [

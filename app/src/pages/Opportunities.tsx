@@ -4,30 +4,29 @@ import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import OpportunityCard from '@/components/OpportunityCard';
 import CTABanner from '@/components/CTABanner';
-import { opportunities } from '@/data/opportunities';
-import { getWordPressOpportunities } from '@/lib/wordpress';
+import type { Opportunity } from '@/data/opportunities';
+import { fetchPublishedOpportunities } from '@/lib/content';
 
 const ITEMS_PER_PAGE = 6;
-const HIDDEN_OPPORTUNITY_TYPES = new Set(['conference', 'fellowship', 'exchange']);
 
 export default function Opportunities() {
-  const [opportunityItems, setOpportunityItems] = useState(opportunities);
+  const [opportunityItems, setOpportunityItems] = useState<Opportunity[]>([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [syncStatus, setSyncStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
 
     const loadOpportunities = async () => {
-      const items = await getWordPressOpportunities();
+      const { items } = await fetchPublishedOpportunities();
       if (!isMounted) {
         return;
       }
 
       setOpportunityItems(items);
-      setSyncStatus(items === opportunities ? 'fallback' : 'live');
+      setIsLoading(false);
     };
 
     void loadOpportunities();
@@ -39,7 +38,6 @@ export default function Opportunities() {
 
   const opportunityCategories = useMemo(() => {
     const categories = opportunityItems
-      .filter((item) => !HIDDEN_OPPORTUNITY_TYPES.has(item.type.trim().toLowerCase()))
       .map((item) => item.type.trim())
       .filter(Boolean);
     return ['All', ...Array.from(new Set(categories))];
@@ -48,7 +46,7 @@ export default function Opportunities() {
   const selectedCategory = opportunityCategories.includes(activeCategory) ? activeCategory : 'All';
 
   const filtered = useMemo(() => {
-    let result = opportunityItems.filter((item) => !HIDDEN_OPPORTUNITY_TYPES.has(item.type.trim().toLowerCase()));
+    let result = opportunityItems;
     if (selectedCategory !== 'All') {
       result = result.filter((o) => o.type.toLowerCase() === selectedCategory.toLowerCase());
     }
@@ -116,23 +114,8 @@ export default function Opportunities() {
       {/* Opportunities Grid */}
       <section className="w-full py-12 px-6 pb-20 bg-gsc-light-gray">
         <div className="max-w-[1140px] mx-auto">
-          {syncStatus === 'loading' && (
-            <p className="text-sm text-gsc-medium-gray font-inter mb-2">
-              Syncing latest opportunities from WordPress...
-            </p>
-          )}
-          {syncStatus === 'fallback' && (
-            <p className="text-sm text-gsc-orange font-inter mb-2">
-              Unable to load WordPress opportunities right now. Showing fallback content.
-            </p>
-          )}
-          {syncStatus === 'live' && (
-            <p className="text-sm text-green-700 font-inter mb-2">
-              Live opportunities synced from WordPress.
-            </p>
-          )}
-          <p className="text-sm text-gsc-medium-gray font-inter mb-6">
-            Showing {filtered.length} opportunities
+          <p className="text-sm text-gsc-medium-gray font-inter mb-6" aria-live="polite">
+            {isLoading ? 'Loading opportunities...' : `Showing ${filtered.length} opportunities`}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {paginated.map((opp, i) => (
@@ -141,7 +124,7 @@ export default function Opportunities() {
               </ScrollReveal>
             ))}
           </div>
-          {paginated.length === 0 && (
+          {!isLoading && paginated.length === 0 && (
             <div className="text-center py-16">
               <p className="text-lg text-gsc-medium-gray font-inter">No opportunities found matching your criteria.</p>
             </div>

@@ -1,30 +1,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import BlogCard from '@/components/BlogCard';
 import CTABanner from '@/components/CTABanner';
-import { blogPosts } from '@/data/blog';
-import { getWordPressResources } from '@/lib/wordpress';
+import type { BlogPost } from '@/data/blog';
+import { fetchPublishedBlogPosts } from '@/lib/content';
 
-const HIDDEN_RESOURCE_CATEGORIES = new Set(['job search', 'conference alerts']);
+const readMoreClasses =
+  'inline-flex items-center gap-2 self-start px-8 py-3 bg-gsc-blue text-white font-montserrat font-bold uppercase text-sm rounded-full hover:bg-gsc-orange transition-all duration-300';
 
 export default function Resources() {
-  const [resourceItems, setResourceItems] = useState(blogPosts);
+  const [resourceItems, setResourceItems] = useState<BlogPost[]>([]);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [syncStatus, setSyncStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
 
     const loadResources = async () => {
-      const items = await getWordPressResources();
+      const { items } = await fetchPublishedBlogPosts();
       if (!isMounted) {
         return;
       }
 
       setResourceItems(items);
-      setSyncStatus(items === blogPosts ? 'fallback' : 'live');
+      setIsLoading(false);
     };
 
     void loadResources();
@@ -36,7 +38,6 @@ export default function Resources() {
 
   const blogCategories = useMemo(() => {
     const categories = resourceItems
-      .filter((item) => !HIDDEN_RESOURCE_CATEGORIES.has(item.category.trim().toLowerCase()))
       .map((item) => item.category.trim())
       .filter(Boolean);
     return ['All', ...Array.from(new Set(categories))];
@@ -45,14 +46,10 @@ export default function Resources() {
   const selectedCategory = blogCategories.includes(activeCategory) ? activeCategory : 'All';
 
   const filtered = useMemo(() => {
-    const visibleResources = resourceItems.filter(
-      (item) => !HIDDEN_RESOURCE_CATEGORIES.has(item.category.trim().toLowerCase())
-    );
-
     if (selectedCategory === 'All') {
-      return visibleResources;
+      return resourceItems;
     }
-    return visibleResources.filter((p) => p.category === selectedCategory);
+    return resourceItems.filter((p) => p.category === selectedCategory);
   }, [resourceItems, selectedCategory]);
 
   const featuredArticle = filtered[0];
@@ -69,49 +66,51 @@ export default function Resources() {
       />
 
       {/* Featured Article */}
-      <section className="w-full py-20 px-6 bg-white pb-12">
-        <div className="max-w-[1140px] mx-auto">
-          <ScrollReveal>
-            <div className="bg-white border border-gsc-border-gray rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-              <div className="overflow-hidden">
-                <img
-                  src={featuredArticle?.image ?? '/assets/featured-article.jpg'}
-                  alt={featuredArticle?.title ?? 'Featured article'}
-                  className="w-full h-full object-cover min-h-[300px] lg:min-h-[400px] transition-transform duration-300 hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-8 lg:p-10 flex flex-col justify-center">
-                <span className="text-xs font-inter font-medium text-gsc-orange uppercase tracking-wide mb-3">Featured</span>
-                <h3 className="text-xl lg:text-2xl font-montserrat font-bold text-gsc-blue uppercase leading-snug mb-4">
-                  {featuredArticle?.title ?? 'The Complete Guide to Winning Scholarships'}
-                </h3>
-                <p className="text-base text-gsc-dark-gray font-inter leading-relaxed mb-6">
-                  {featuredArticle?.excerpt ??
-                    "Discover proven strategies to secure fully-funded scholarships for undergraduate, master's, and PhD programs worldwide."}
-                </p>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="flex items-center gap-2 text-gsc-medium-gray">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span className="text-xs font-inter">{featuredArticle?.date ?? 'April 15, 2025'}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gsc-medium-gray">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span className="text-xs font-inter">{featuredArticle?.readTime ?? '8 min read'}</span>
-                  </div>
+      {featuredArticle && (
+        <section className="w-full py-20 px-6 bg-white pb-12">
+          <div className="max-w-[1140px] mx-auto">
+            <ScrollReveal>
+              <div className="bg-white border border-gsc-border-gray rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                <div className="overflow-hidden">
+                  <img
+                    src={featuredArticle.image}
+                    alt={featuredArticle.title}
+                    className="w-full h-full object-cover min-h-[300px] lg:min-h-[400px] transition-transform duration-300 hover:scale-[1.02]"
+                  />
                 </div>
-                <a
-                  href={featuredArticle?.link ?? '#'}
-                  target={featuredArticle?.link ? '_blank' : undefined}
-                  rel={featuredArticle?.link ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-2 self-start px-8 py-3 bg-gsc-blue text-white font-montserrat font-bold uppercase text-sm rounded-full hover:bg-gsc-orange transition-all duration-300"
-                >
-                  Read Full Article <ArrowRight className="w-4 h-4" />
-                </a>
+                <div className="p-8 lg:p-10 flex flex-col justify-center">
+                  <span className="text-xs font-inter font-medium text-gsc-orange uppercase tracking-wide mb-3">Featured</span>
+                  <h3 className="text-xl lg:text-2xl font-montserrat font-bold text-gsc-blue uppercase leading-snug mb-4">
+                    {featuredArticle.title}
+                  </h3>
+                  <p className="text-base text-gsc-dark-gray font-inter leading-relaxed mb-6">{featuredArticle.excerpt}</p>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="flex items-center gap-2 text-gsc-medium-gray">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span className="text-xs font-inter">{featuredArticle.date}</span>
+                    </div>
+                    {featuredArticle.readTime && (
+                      <div className="flex items-center gap-2 text-gsc-medium-gray">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span className="text-xs font-inter">{featuredArticle.readTime}</span>
+                      </div>
+                    )}
+                  </div>
+                  {featuredArticle.slug ? (
+                    <Link to={`/resources/${featuredArticle.slug}`} className={readMoreClasses}>
+                      Read Full Article <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  ) : featuredArticle.link ? (
+                    <a href={featuredArticle.link} target="_blank" rel="noopener noreferrer" className={readMoreClasses}>
+                      Read Full Article <ArrowRight className="w-4 h-4" />
+                    </a>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+            </ScrollReveal>
+          </div>
+        </section>
+      )}
 
       {/* Category Tabs */}
       <div className="w-full py-4 px-6 bg-white border-b border-gsc-border-gray">
@@ -135,19 +134,9 @@ export default function Resources() {
       {/* Articles Grid */}
       <section className="w-full py-12 px-6 pb-20 bg-gsc-light-gray">
         <div className="max-w-[1140px] mx-auto">
-          {syncStatus === 'loading' && (
-            <p className="text-sm text-gsc-medium-gray font-inter mb-4">
-              Syncing latest resources from WordPress...
-            </p>
-          )}
-          {syncStatus === 'fallback' && (
-            <p className="text-sm text-gsc-orange font-inter mb-4">
-              Unable to load WordPress resources right now. Showing fallback content.
-            </p>
-          )}
-          {syncStatus === 'live' && (
-            <p className="text-sm text-green-700 font-inter mb-4">
-              Live resources synced from WordPress.
+          {isLoading && (
+            <p className="text-sm text-gsc-medium-gray font-inter mb-4" aria-live="polite">
+              Loading articles...
             </p>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -157,7 +146,7 @@ export default function Resources() {
               </ScrollReveal>
             ))}
           </div>
-          {filteredWithoutFeatured.length === 0 && (
+          {!isLoading && filteredWithoutFeatured.length === 0 && (
             <div className="text-center py-16">
               <p className="text-lg text-gsc-medium-gray font-inter">No articles found in this category.</p>
             </div>

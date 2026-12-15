@@ -64,3 +64,56 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Long-form content written in the admin dashboard (Markdown). */
+@layer components {
+  .gsc-prose {
+    @apply font-inter text-base leading-relaxed text-gsc-dark-gray;
+  }
+  .gsc-prose > * + * {
+    @apply mt-5;
+  }
+  .gsc-prose h1,
+  .gsc-prose h2,
+  .gsc-prose h3,
+  .gsc-prose h4 {
+    @apply mt-10 normal-case leading-snug;
+  }
+  .gsc-prose h1 { @apply text-3xl; }
+  .gsc-prose h2 { @apply text-2xl; }
+  .gsc-prose h3 { @apply text-xl; }
+  .gsc-prose h4 { @apply text-lg; }
+  .gsc-prose a {
+    @apply font-semibold text-gsc-blue underline decoration-gsc-orange decoration-2 underline-offset-4 hover:text-gsc-orange;
+  }
+  .gsc-prose ul { @apply list-disc space-y-2 pl-6; }
+  .gsc-prose ol { @apply list-decimal space-y-2 pl-6; }
+  .gsc-prose li > p { @apply mt-0; }
+  .gsc-prose blockquote {
+    @apply border-l-4 border-gsc-orange bg-gsc-light-blue/60 px-5 py-3 italic text-gsc-blue;
+  }
+  .gsc-prose img { @apply w-full rounded-2xl; }
+  .gsc-prose hr { @apply my-10 border-gsc-border-gray; }
+  .gsc-prose code { @apply rounded bg-gsc-light-gray px-1.5 py-0.5 font-mono text-sm; }
+  .gsc-prose pre { @apply overflow-x-auto rounded-xl bg-gsc-light-gray p-4; }
+  .gsc-prose pre code { @apply bg-transparent p-0; }
+  .gsc-prose table { @apply w-full border-collapse text-sm; }
+  .gsc-prose th { @apply border border-gsc-border-gray bg-gsc-light-blue px-3 py-2 text-left font-semibold text-gsc-blue; }
+  .gsc-prose td { @apply border border-gsc-border-gray px-3 py-2; }
+}
+
+/* Admin dashboard buttons */
+@layer components {
+  .admin-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gsc-blue px-5 py-2.5 font-montserrat text-xs font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#1f2990] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .admin-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gsc-blue bg-white px-5 py-2 font-montserrat text-xs font-bold uppercase tracking-wide text-gsc-blue transition-colors duration-200 hover:bg-gsc-light-blue disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .admin-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-red-200 bg-white px-5 py-2 font-montserrat text-xs font-bold uppercase tracking-wide text-red-600 transition-colors duration-200 hover:border-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .admin-icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-gsc-medium-gray transition-colors duration-200 hover:bg-gsc-light-blue hover:text-gsc-blue disabled:opacity-50;
+  }
+}

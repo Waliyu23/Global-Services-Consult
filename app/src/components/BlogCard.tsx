@@ -1,4 +1,5 @@
 import { Calendar } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 interface BlogCardProps {
   image: string;
@@ -7,9 +8,10 @@ interface BlogCardProps {
   excerpt: string;
   date: string;
   link?: string;
+  slug?: string;
 }
 
-export default function BlogCard({ image, category, title, excerpt, date, link }: BlogCardProps) {
+export default function BlogCard({ image, category, title, excerpt, date, link, slug }: BlogCardProps) {
   const cardClasses = 'bg-white border border-gsc-border-gray rounded-2xl overflow-hidden transition-all duration-300 hover:border-gsc-blue hover:shadow-[0_4px_20px_rgba(39,51,173,0.1)] group block';
 
   const cardBody = (
@@ -32,6 +34,14 @@ export default function BlogCard({ image, category, title, excerpt, date, link }
       </div>
     </>
   );
+
+  if (slug) {
+    return (
+      <Link to={`/resources/${slug}`} className={cardClasses}>
+        {cardBody}
+      </Link>
+    );
+  }
 
   if (link) {
     return (

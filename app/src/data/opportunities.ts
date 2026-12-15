@@ -1,11 +1,19 @@
 export interface Opportunity {
-  id: number;
+  id: number | string;
   type: string;
   title: string;
   organization: string;
   deadline: string;
   description: string;
+  /** External link (used by the built-in fallback data). */
   link?: string;
+  /** Set for items managed in the admin dashboard; links to /opportunities/:slug. */
+  slug?: string;
+  details?: string;
+  applyUrl?: string;
+  image?: string;
+  featured?: boolean;
+  isDraft?: boolean;
 }
 
 export const opportunities: Opportunity[] = [
