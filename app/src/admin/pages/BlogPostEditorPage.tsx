@@ -1,16 +1,16 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import { createBlogPost, deleteBlogPost, getBlogPost, listBlogCategories, updateBlogPost } from '@/admin/api';
+import { createBlogPost, deleteBlogPost, getBlogPost, updateBlogPost } from '@/admin/api';
 import { CharacterCount, EditorHeader, SidebarSection } from '@/admin/editor';
 import { statusFor, useUnsavedChangesWarning, type SaveIntent } from '@/admin/editor-utils';
 import { AdminSpinner, ConfirmDeleteButton, Field, ImageField, MarkdownField, inputClasses } from '@/admin/ui';
 import { useLoader } from '@/admin/useLoader';
 import { SLUG_PATTERN, estimateReadTime, formatLongDate, slugify } from '@/lib/format';
-import { SUGGESTED_BLOG_CATEGORIES, type BlogPostInput, type BlogPostRow } from '@/types/content';
+import { BLOG_CATEGORIES, type BlogPostInput, type BlogPostRow } from '@/types/content';
 
 const schema = z.object({
   title: z.string().trim().min(1, 'Give the post a title.').max(200, 'Keep the title under 200 characters.'),
@@ -20,7 +20,7 @@ const schema = z.object({
     .min(1, 'A URL slug is required.')
     .max(120, 'Keep the slug under 120 characters.')
     .regex(SLUG_PATTERN, 'Use lowercase letters, numbers and single hyphens only (e.g. student-visa-tips).'),
-  category: z.string().trim().min(1, 'Choose or type a category.').max(60, 'Keep the category under 60 characters.'),
+  category: z.string().refine((value) => (BLOG_CATEGORIES as readonly string[]).includes(value), 'Choose a category.'),
   excerpt: z.string().trim().min(1, 'Write a short excerpt.').max(400, 'Keep the excerpt under 400 characters.'),
   content: z.string().trim().min(1, 'The article needs some content.').max(100000, 'The article is too long.'),
   cover_image_url: z.string(),
@@ -69,11 +69,9 @@ export default function BlogPostEditorPage() {
   const navigate = useNavigate();
   const isNew = !id;
   const record = useLoader(() => (id ? getBlogPost(id) : Promise.resolve(null)), id ?? 'new');
-  const categories = useLoader(listBlogCategories, 'categories');
   const row = record.data ?? null;
   const [saving, setSaving] = useState<SaveIntent | null>(null);
   const slugTouched = useRef(!isNew);
-  const categoryListId = useId();
 
   const {
     register,
@@ -135,7 +133,6 @@ export default function BlogPostEditorPage() {
   }
 
   const values = watch();
-  const categoryOptions = Array.from(new Set([...SUGGESTED_BLOG_CATEGORIES, ...(categories.data ?? [])])).sort();
 
   return (
     <form onSubmit={(event) => event.preventDefault()} noValidate>
@@ -230,20 +227,15 @@ export default function BlogPostEditorPage() {
 
         <div className="space-y-6">
           <SidebarSection title="Details">
-            <Field label="Category" htmlFor="category" error={errors.category?.message} required hint="Pick one or type a new category.">
-              <input
-                id="category"
-                list={categoryListId}
-                className={inputClasses}
-                aria-invalid={Boolean(errors.category)}
-                placeholder="e.g. Visa Tips"
-                {...register('category')}
-              />
-              <datalist id={categoryListId}>
-                {categoryOptions.map((category) => (
-                  <option key={category} value={category} />
+            <Field label="Category" htmlFor="category" error={errors.category?.message} required>
+              <select id="category" className={inputClasses} aria-invalid={Boolean(errors.category)} {...register('category')}>
+                <option value="" disabled>
+                  Choose a category…
+                </option>
+                {BLOG_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>{category}</option>
                 ))}
-              </datalist>
+              </select>
             </Field>
             <Field label="Author (optional)" htmlFor="author_name" error={errors.author_name?.message}>
               <input id="author_name" className={inputClasses} placeholder="e.g. GSC Team" {...register('author_name')} />

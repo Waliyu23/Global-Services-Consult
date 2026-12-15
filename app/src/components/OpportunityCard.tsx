@@ -9,7 +9,6 @@ const badgeColors: Record<string, string> = {
   Internship: 'bg-teal-600',
   Exchange: 'bg-red-700',
   Job: 'bg-sky-700',
-  Other: 'bg-gray-600',
 };
 
 interface OpportunityCardProps {

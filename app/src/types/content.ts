@@ -2,6 +2,8 @@
 
 export type ContentStatus = 'draft' | 'published';
 
+// Keep these lists in sync with the check constraints in
+// supabase/migrations/20261215010000_fixed_categories.sql.
 export const OPPORTUNITY_TYPES = [
   'Scholarship',
   'Course',
@@ -10,7 +12,6 @@ export const OPPORTUNITY_TYPES = [
   'Conference',
   'Exchange',
   'Job',
-  'Other',
 ] as const;
 
 export type OpportunityType = (typeof OPPORTUNITY_TYPES)[number];
@@ -70,11 +71,6 @@ export type BlogPostInput = Pick<
   'slug' | 'title' | 'category' | 'excerpt' | 'content' | 'cover_image_url' | 'author_name' | 'status'
 >;
 
-export const SUGGESTED_BLOG_CATEGORIES = [
-  'Visa Tips',
-  'Scholarship Updates',
-  'Study Abroad',
-  'Travel Advice',
-  'Career Advice',
-  'News',
-];
+export const BLOG_CATEGORIES = ['Visa Tips', 'Scholarship Updates', 'Study Abroad', 'Travel Advice'] as const;
+
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number];

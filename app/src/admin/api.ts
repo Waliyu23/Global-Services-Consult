@@ -128,11 +128,6 @@ export async function setBlogPostStatus(id: string, status: ContentStatus): Prom
   return updateBlogPost(id, { status });
 }
 
-export async function listBlogCategories(): Promise<string[]> {
-  const rows = unwrap(await getSupabase().from('blog_posts').select('category').limit(1000)) as { category: string }[];
-  return Array.from(new Set(rows.map((row) => row.category.trim()).filter(Boolean))).sort();
-}
-
 // ---------------------------------------------------------------------------
 // Dashboard
 // ---------------------------------------------------------------------------
